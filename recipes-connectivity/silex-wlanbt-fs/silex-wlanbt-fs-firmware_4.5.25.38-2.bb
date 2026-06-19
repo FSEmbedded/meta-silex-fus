@@ -8,7 +8,7 @@ SRC_URI = " \
 		   file://S02silex \
 		   file://silex-mac.service \
 		 "
-SRC_URI[sha256sum] = "8fae679c4575914de2072982c3e0a19338125e4be1366e392634fc2cbd7f34e5"
+SRC_URI[sha256sum] = "aeb8310d450b01ed0b6767383153a432ed8e439818f269bc933e14be809b7438"
 
 SILEX = "${WORKDIR}/silex-wlanbt-fs-firmware-v${PV}"
 
