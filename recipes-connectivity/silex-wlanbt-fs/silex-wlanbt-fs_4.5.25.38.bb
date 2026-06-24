@@ -4,8 +4,7 @@ LIC_FILES_CHKSUM = "file://CORE/HDD/src/wlan_hdd_main.c;beginline=1;endline=27;m
 
 inherit module
 
-kfirmdir = "/lib/firmware"
-kmoddir = "/lib/modules/${KERNEL_VERSION}"
+kmoddir = "${libdir}/modules/${KERNEL_VERSION}"
 
 SRCBRANCH = "caf-wlan/CNSS.LEA.NRT_3.1"
 

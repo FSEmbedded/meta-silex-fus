@@ -27,29 +27,29 @@ do_install() {
 
 # install firmware
 	install -d ${D}/run/
-	install -d ${D}/lib/firmware/
-	install -d ${D}/lib/firmware/wlan
+	install -d ${D}/${libdir}/firmware/
+	install -d ${D}/${libdir}/firmware/wlan
 	install -d ${D}/${systemd_unitdir}/system
-	install -d ${D}//etc/modprobe.d/
+	install -d ${D}/${sysconfdir}/modprobe.d/
 
-    cp -r ${SILEX}/firmware/* ${D}/lib/firmware/
-	ln -r -s ${D}/lib/firmware/qca/rampatch_tlv_tf_1.1.tlv ${D}/lib/firmware/qca/tfbtfw11.tlv
-	ln -r -s ${D}/lib/firmware/qca/nvm_tlv_tf_1.1.bin ${D}/lib/firmware/qca/tfbtnv11.bin
+    cp -r ${SILEX}/firmware/* ${D}/${libdir}/firmware/
+	ln -r -s ${D}/${libdir}/firmware/qca/rampatch_tlv_tf_1.1.tlv ${D}/${libdir}/firmware/qca/tfbtfw11.tlv
+	ln -r -s ${D}/${libdir}/firmware/qca/nvm_tlv_tf_1.1.bin ${D}/${libdir}/firmware/qca/tfbtnv11.bin
 
-	install -m 0755 ${WORKDIR}/S02silex ${D}/lib/firmware/wlan
-	ln -f -s /run/Silex-MAC ${D}/lib/firmware/wlan/wlan_mac.bin
+	install -m 0755 ${WORKDIR}/S02silex ${D}/${libdir}/firmware/wlan
+	ln -f -s /run/Silex-MAC ${D}/${libdir}/firmware/wlan/wlan_mac.bin
 	install -m 0644 ${WORKDIR}/silex-mac.service ${D}/${systemd_unitdir}/system
 
-	echo "options cfg80211 ieee80211_regdom=${SILEX_WLAN_REGDOM}" > ${D}/etc/modprobe.d/wlan.conf
-	chmod 644 ${D}/etc/modprobe.d/wlan.conf
+	echo "options cfg80211 ieee80211_regdom=${SILEX_WLAN_REGDOM}" > ${D}/${sysconfdir}/modprobe.d/wlan.conf
+	chmod 644 ${D}/${sysconfdir}/modprobe.d/wlan.conf
 
 }
 
 RPROVIDES:${PN} += " wireless-regdb wireless-regdb-static"
 
 FILES:${PN} += "run/"
-FILES:${PN} += "lib/firmware/"
-FILES:${PN} += "lib/firmware/S02silex"
+FILES:${PN} += "${libdir}/firmware/"
+FILES:${PN} += "${libdir}/firmware/S02silex"
 FILES:${PN} += "${systemd_unitdir}/system/silex-mac.service"
-FILES:${PN} += "etc/modprobe.d/wlan.conf"
+FILES:${PN} += "${sysconfdir}/modprobe.d/wlan.conf"
 
