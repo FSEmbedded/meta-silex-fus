@@ -1,5 +1,16 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
+SILEX_SUFFIX="silex-patched"
+
+PATCHTOOL ="git"
+
+kernel_do_configure:append() {
+    cd ${S}
+
+    CURRENT_TAG=$(git describe --tags --always --abbrev=0 2>/dev/null || echo "unknown")
+    git tag -a "${CURRENT_TAG}-${SILEX_SUFFIX}" -m "${CURRENT_TAG}"
+}
+
 SRC_URI += " \
 	file://0001-Silex-add-cfg80211_channel_switch_update_channel.patch \
 	file://0002-Silex-cfg80211-add-iw-command-like-radartool.patch \
