@@ -6,7 +6,8 @@ PATCHTOOL ="git"
 
 kernel_do_configure:append() {
     cd ${S}
-
+   	git config user.email "developer@developer.com"
+   	git config user.name "developer"
     CURRENT_TAG=$(git describe --tags --always --abbrev=0 2>/dev/null || echo "unknown")
     git tag -a "${CURRENT_TAG}-${SILEX_SUFFIX}" -m "${CURRENT_TAG}"
 }
